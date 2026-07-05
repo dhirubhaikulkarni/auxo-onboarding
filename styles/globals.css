@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: #f7f8fb;
+  color: #1a1a1a;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #666666;
+  margin-top: 0;
+  margin-bottom: 28px;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  background: #ffffff;
+  border: 1px solid #e2e4ec;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.order-id {
+  font-weight: 600;
+  color: #1e2761;
+}
+
+.status-badge {
+  color: #ffffff;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.order-card-body p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #333333;
+}
+
+.courier,
+.eta {
+  color: #666666;
+}
