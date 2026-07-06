@@ -1,4 +1,5 @@
 import StatusBadge from "./StatusBadge";
+import DelayReasonTag from "./DelayReasonTag";
 
 // Order Support Story (Way of Working 2, Slide 17):
 // "As a support agent, I want a delay reason tag on each delayed order
@@ -14,6 +15,9 @@ export default function OrderCard({ order }) {
       <div className="order-card-header">
         <span className="order-id">{order.id}</span>
         <StatusBadge status={order.status} />
+        {order.status === "delayed" && (
+          <DelayReasonTag reason={order.delayReason} />
+        )}
       </div>
       <div className="order-card-body">
         <p className="customer">{order.customer}</p>
