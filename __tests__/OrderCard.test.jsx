@@ -32,6 +32,20 @@ test("does not render an eta line when eta is missing", () => {
   expect(screen.queryByText(/ETA:/)).not.toBeInTheDocument();
 });
 
-// NOTE FOR PRESENTER: there is intentionally no test here for a delay reason
-// tag — that test gets written live, during the demo, right after the
-// DelayReasonTag feature is implemented. See DEMO_CHEATSHEET.md, Act 5.
+test("renders the delay reason tag when status is delayed", () => {
+  const delayedOrder = {
+    ...baseOrder,
+    id: "ORD-9003",
+    status: "delayed",
+    delayReason: "Weather delay",
+  };
+  render(<OrderCard order={delayedOrder} />);
+  expect(screen.getByTestId("delay-reason-tag")).toHaveTextContent(
+    "Weather delay"
+  );
+});
+
+test("does not render a delay reason tag when status is not delayed", () => {
+  render(<OrderCard order={baseOrder} />);
+  expect(screen.queryByTestId("delay-reason-tag")).not.toBeInTheDocument();
+});
